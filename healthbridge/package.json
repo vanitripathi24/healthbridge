@@ -1,0 +1,35 @@
+{
+  "name": "healthbridge",
+  "version": "1.0.0",
+  "description": "Unified physical and mental health platform with AI symptom analysis and triage",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "nodemon api/server.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "health",
+    "mental-health",
+    "ai",
+    "chatbot",
+    "triage",
+    "symptom-checker",
+    "healthcare"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

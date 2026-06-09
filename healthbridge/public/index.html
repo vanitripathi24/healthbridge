@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthBridge — Your Health, Unified</title>
+  <link rel="stylesheet" href="src/styles/main.css"/>
+  <link rel="stylesheet" href="src/styles/chatbot.css"/>
+  <link rel="stylesheet" href="src/styles/triage.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">HealthBridge</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <button class="nav-cta" onclick="openChat()">Check Symptoms</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🧠 + 💪 Physical & Mental Health — One Platform</div>
+      <h1 class="hero-title">Your body and mind<br/><span class="gradient-text">deserve the same care.</span></h1>
+      <p class="hero-sub">Describe what you're feeling. Our AI listens, triages, and connects you with the right help — whether it's stress, fever, anxiety, or something you can't quite name.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="openChat()">Talk to HealthBridge</button>
+        <button class="btn-ghost" onclick="scrollToSection('how-it-works')">See how it works →</button>
+      </div>
+      <div class="triage-preview">
+        <span class="badge green">🟢 Green — All Good</span>
+        <span class="badge yellow">🟡 Yellow — Keep Watch</span>
+        <span class="badge red">🔴 Red — Act Now</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="chat-preview">
+            <div class="msg bot">Hi! How are you feeling today?</div>
+            <div class="msg user">I've had a headache and feel anxious for 3 days</div>
+            <div class="msg bot typing">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">What we do</div>
+    <h2>Healthcare that actually connects the dots</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Symptom Chat</h3>
+        <p>Describe symptoms naturally — in plain language. Our AI understands physical and mental health signals equally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Possible Conditions</h3>
+        <p>Get 3–4 probable conditions explained clearly, with likelihood levels and what to watch out for.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚦</div>
+        <h3>Smart Triage</h3>
+        <p>Green, Yellow, Red — know instantly how urgent your situation is and what to do next.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Nearby Specialists</h3>
+        <p>Find doctors, therapists, and clinics relevant to your symptoms, right where you are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-label">Process</div>
+    <h2>From symptoms to answers in minutes</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Describe your symptoms</h4>
+        <p>Type how you're feeling — physically or mentally. Be as detailed or brief as you want.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>AI analysis</h4>
+        <p>Our model parses your input and maps it to known medical patterns across both health domains.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Get your results</h4>
+        <p>See possible conditions, your triage color, and nearby specialists to consult.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT MODAL -->
+  <div class="chat-overlay" id="chatOverlay" onclick="closeChatOnOverlay(event)">
+    <div class="chat-modal" id="chatModal">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <span class="chat-avatar">⬡</span>
+          <div>
+            <strong>HealthBridge AI</strong>
+            <span class="online-dot">● Online</span>
+          </div>
+        </div>
+        <button class="chat-close" onclick="closeChat()">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-row bot-row">
+          <div class="msg-bubble bot-bubble">
+            👋 Hello! I'm your HealthBridge assistant. Tell me what symptoms you're experiencing — physical or mental. Be as specific as you can: duration, severity, any patterns.
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="results-panel" id="resultsPanel" style="display:none">
+        <div class="triage-banner" id="triageBanner"></div>
+        <div class="conditions-list" id="conditionsList"></div>
+        <div class="doctors-section" id="doctorsSection"></div>
+        <button class="btn-reset" onclick="resetChat()">← Ask about different symptoms</button>
+      </div>
+
+      <div class="chat-input-area" id="chatInputArea">
+        <div class="location-row">
+          <button class="location-btn" onclick="getLocation()" id="locationBtn">📍 Share location for nearby doctors</button>
+        </div>
+        <div class="input-row">
+          <textarea id="symptomInput" placeholder="e.g. I've had chest tightness and been feeling very anxious for 2 days..." rows="2"></textarea>
+          <button class="send-btn" onclick="sendSymptoms()" id="sendBtn">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-icon">⬡</span> HealthBridge
+    </div>
+    <p class="footer-disclaimer">⚠️ HealthBridge is not a substitute for professional medical advice. Always consult a qualified healthcare provider for diagnosis and treatment.</p>
+    <p class="footer-copy">© 2025 HealthBridge. MIT License. Open source with ❤️</p>
+  </footer>
+
+  <script src="src/components/triage.js"></script>
+  <script src="src/components/results.js"></script>
+  <script src="src/components/doctors.js"></script>
+  <script src="src/components/chatbot.js"></script>
+</body>
+</html>
